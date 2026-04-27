@@ -3,36 +3,41 @@ package sanchez.santiago.thecheezery_santiagosanchez.viewmodel
 import android.content.Context
 import android.widget.Toast
 import androidx.lifecycle.ViewModel
-import sanchez.santiago.thecheezery_santiagosanchez.data.DatabaseHelper
+import androidx.lifecycle.viewModelScope
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.launch
 import sanchez.santiago.thecheezery_santiagosanchez.data.ProductDAO
 import sanchez.santiago.thecheezery_santiagosanchez.domain.Product
 
-class ProductsViewModel {
 
-    class ProductsViewModel(databaseHelper: DatabaseHelper, context: Context): ViewModel(){
 
-        val dao = ProductDAO(databaseHelper)
-        val contextL = context
+    class ProductsViewModel(private val dao: ProductDAO, private val context: Context) : ViewModel(){
 
-        fun onSaveProduct(name: String, price: Float, image: String, description: String) {
-            val product = Product(name = name, price = price, image = image, description = description)
+        var productsListState by mutableStateOf(listOf<Product>())
 
-            val idNewProduct = dao.insertProduct(product)
-
-            if(idNewProduct == -1L){
-                Toast.makeText(contextL, "Error inserting product", Toast.LENGTH_SHORT).show()
-            }
-            else{
-                Toast.makeText(contextL, "Product inserted successfully", Toast.LENGTH_SHORT).show()
+        init {
+            viewModelScope.launch {
+                getAllProducts()
             }
         }
 
-        fun getAllProducts(): List<Product>{
-            return dao.getAllProducts()
+        fun saveProduct(product: Product){
+
+            val newProduct = dao.insertProduct(product)
+            if (newProduct != -1L){
+                Toast.makeText(context, "Product saved", Toast.LENGTH_SHORT).show()
+                getAllProducts()
+            }else{
+                Toast.makeText(context, "Error trying to save the product", Toast.LENGTH_SHORT).show()
+            }
+
         }
 
-        fun getProductById(productId: Int): Product?{
-            return dao.getProductById(productId)
+        fun getAllProducts(){
+
+            productsListState = dao.getAllProducts()
+
         }
     }
-}

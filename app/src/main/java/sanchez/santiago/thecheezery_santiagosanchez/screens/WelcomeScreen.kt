@@ -23,14 +23,14 @@ import sanchez.santiago.thecheezery_santiagosanchez.ui.theme.Pinky
 import sanchez.santiago.thecheezery_santiagosanchez.ui.theme.Purple_grey
 
 @Composable
-fun WelcomeScreen() {
+fun WelcomeScreen(onGetStarted: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(Color.Black)
     ) {
         Image(
-            painter = painterResource(id = R.drawable.thecheezery),
+            painter = painterResource(id = R.drawable.ic_launcher_background), 
             contentDescription = null,
             modifier = Modifier
                 .fillMaxWidth()
@@ -70,7 +70,7 @@ fun WelcomeScreen() {
             Spacer(modifier = Modifier.height(32.dp))
 
             Button(
-                onClick = { /* Navegar */ },
+                onClick = onGetStarted,
                 colors = ButtonDefaults.buttonColors(containerColor = Pinky),
                 shape = RoundedCornerShape(50),
                 modifier = Modifier
@@ -90,5 +90,5 @@ fun WelcomeScreen() {
 @Preview(showBackground = true)
 @Composable
 fun WelcomeScreenPreview() {
-    WelcomeScreen()
+    WelcomeScreen(onGetStarted = {})
 }

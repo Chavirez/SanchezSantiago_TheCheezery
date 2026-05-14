@@ -1,15 +1,12 @@
 plugins {
     alias(libs.plugins.android.application)
+    id("com.google.devtools.ksp")
     alias(libs.plugins.kotlin.compose)
 }
 
 android {
     namespace = "sanchez.santiago.thecheezery_santiagosanchez"
-    compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
-    }
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "sanchez.santiago.thecheezery_santiagosanchez"
@@ -51,6 +48,11 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.material3)
     implementation(libs.androidx.navigation.compose)
+    
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
